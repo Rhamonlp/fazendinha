@@ -67,6 +67,8 @@ button:active{background:#c08a45}#bA{box-shadow:none}
 #dbar .dn{font-size:12px;color:#fff7e0;text-align:center;min-height:1.3em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #dbar .dr button{flex:1;padding:4px 2px;font-size:14px}
 #dbar .dr .ok{flex:2.4;background:#9bd36f;box-shadow:inset 0 -3px #6fa84a}
+body.pc #jb,body.pc #bA{display:none!important}body.pc #cb{bottom:calc(var(--b) + 70px)}
+#evb{left:50%;top:30%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 22px;border-radius:12px;border:4px solid #222034;background:#ecc790;color:#3b1f08;box-shadow:0 8px 0 #0006;transition:all .35s;z-index:25;max-width:86vw}#evb.show{opacity:1;transform:translate(-50%,-50%) scale(1)}#evb span{font-size:38px;line-height:1}#evb b{font-size:24px}#evb small{font-size:13px;max-width:360px}#evb.blood{background:#5a0a10;color:#ffd0d0;border-color:#ff4050}#evb.slime{background:#bff0b0;border-color:#2f8f3a}#evb.coin{background:#ffe9a0;border-color:#c8962a}
 body.deco #info,body.deco #menu,body.deco #qbtn,body.deco #stk,body.deco #albb,body.deco #mapb,body.deco #mpb{display:none}
 #mpb{top:calc(8px + env(safe-area-inset-top,0px));right:calc(50% + 90px);font-size:20px;padding:4px 12px}#mpb[data-n]:not([data-n=''])::after{content:attr(data-n);position:absolute;right:-6px;top:-6px;min-width:16px;height:16px;border-radius:8px;background:#5aa84a;color:#fff;font-size:11px;line-height:16px;text-align:center;border:2px solid #fff7e0;padding:0 2px}
 #mpp>div{width:min(94vw,520px);max-height:94dvh;box-sizing:border-box;padding:8px 12px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}#mpp h3{margin:0;display:flex;justify-content:space-between;align-items:center}#mpst{font-size:13px;line-height:1.35;background:#fff4d6;border:2px solid #9a5a26;border-radius:8px;padding:4px 8px}
@@ -220,7 +222,7 @@ body.deco #info,body.deco #menu,body.deco #qbtn,body.deco #stk,body.deco #albb,b
 <canvas id="c" width="512" height="288"></canvas>
 <div class="ov" id="info"><div id="cd"></div><div id="ct">6:00 am</div><div id="cg"></div></div>
 <button class="ov" id="menu">☰</button><button class="ov" id="qbtn">📜</button><button class="ov" id="albb">📒</button><button class="ov" id="mapb">🗺️</button><button class="ov" id="mpb">🌐</button>
-<div class="ov" id="toast"></div><div class="ov" id="stk"></div><div class="ov" id="dlg" onpointerdown="dlgNext()"><div id="dlgp"></div><div class="dm"><b id="dlgn"></b><div id="dlgt"></div></div><span class="dn">▶</span></div>
+<div class="ov" id="toast"></div><div class="ov" id="evb"></div><div class="ov" id="stk"></div><div class="ov" id="dlg" onpointerdown="dlgNext()"><div id="dlgp"></div><div class="dm"><b id="dlgn"></b><div id="dlgt"></div></div><span class="dn">▶</span></div>
 <button class="ov" id="dbtn">🛋️ Decorar</button>
 <div class="ov" id="dbar"></div>
 <div class="ov" id="fade" style="inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s"></div>
@@ -246,14 +248,14 @@ body.deco #info,body.deco #menu,body.deco #qbtn,body.deco #stk,body.deco #albb,b
 <div class="pn" id="petp"><div><h3 style="margin:0">💕 Adotar um bichinho</h3><div class="pw"><canvas id="pcv" width="104" height="84"></canvas><div class="pf"><div id="ptype"></div><div id="pcol"></div><label>Nome</label><input id="pnm" maxlength="12" autocomplete="off"></div></div>
 <div class="row"><button style="background:#9bd36f;border-color:#3f6b1e;box-shadow:inset 0 -3px #6fa84a" onpointerdown="petAdopt()">💕 Adotar</button><button onpointerdown="$('petp').style.display='none';S.paused=false">Agora não</button></div></div></div>
 <div class="pn" id="album"><div><h3><b>📒 Álbum de coleção</b><span id="albh"></span><button onpointerdown="closeP()">✖</button></h3><div id="albl"></div></div></div>
-<div class="pn" id="mapp"><div><h3><b>🗺️ Mapa</b><small>Toque num lugar já descoberto para viajar</small><button onpointerdown="closeP()">✖</button></h3><div id="mapw"></div></div></div>
+<div class="pn" id="mapp"><div><h3><b>🗺️ Mapa</b><small id="maph">Toque num lugar já descoberto para viajar</small><button onpointerdown="closeP()">✖</button></h3><div id="mapw"></div></div></div>
 <div class="pn" id="elev"><div><h3 style="margin:0 0 6px">🛗 Elevador da mina</h3><div style="font-size:13px;margin-bottom:6px">Escolha o nível para começar:</div><div id="elevl"></div><div class="row"><button onpointerdown="closeP()">Cancelar</button></div></div></div>
 <div class="pn" id="mpp"><div><h3><b>🌐 Multiplayer</b><button onpointerdown="closeP()">✖</button></h3><div id="mpst"></div><div class="lb">Quem está online</div><div id="mpl"></div>
 <div class="lb">Sala particular (só quem digitar o mesmo código)</div><div class="mr"><input id="mpc" maxlength="20" placeholder="código, ex: amigos123" autocomplete="off"><button onpointerdown="mpJoin()">🔒 Entrar</button><button onpointerdown="mpLeave()">🌍 Mundo aberto</button></div>
 <div class="lb">Emojis</div><div id="mpem"></div><div class="lb">Frases</div><div id="mpms"></div></div></div>
 <div class="pn" id="cfg"><div><h3>⚙️ Configurações</h3>
-<div>Teclado: WASD/setas mover · 1-6 itens · Espaço ou E agir · V vender · B comprar · Esc menu<br>Vender e comprar só perto do baú.<br>🌐 Multiplayer (na versão online): veja outros jogadores no mesmo lugar, mande emojis e frases. Use um código de sala para jogar só com amigos.<br>⛏️ Caverna: desça pelos buracos com escada para ir mais fundo. Monstros atacam! Bata neles com ferramentas ou armas. A cada 10 níveis tem um CHEFÃO. De vez em quando aparece um 📦 baú de tesouro (o dourado é raro!): chegue perto e toque em agir para abrir. Depois de vencer um chefão, o elevador deixa começar mais fundo.<br>🗺️ Mapa: veja onde você está e viaje rápido para lugares já descobertos.<br>📒 Álbum: complete as páginas da coleção para ganhar prêmios.<br>🎵 A música pode ser desligada aqui embaixo.<br>🏖️ Praia: desça a escada no sul da Vila Girassol. Junte conchinhas na areia, pesque no mar (do píer ou da beira) e visite o quiosque da Marina. No mar pode vir até baú do tesouro!<br>🎣 Pesca: compre uma vara (Seu Zé ou Seu Tonho), segure-a e toque em agir de frente para o lago. Quando aparecer o ❗, toque rápido!<br>🐶 Bichinho: converse com a Dona Cida na vila para adotar. Faça carinho tocando em agir de frente para ele.<br>🌲 Floresta: suba uma das escadas no alto da fazenda. Lá tem árvores para cortar madeira com machado (renascem todo dia) e o Seu Tonho, que compra madeira. Suba as escadas da floresta para chegar na 🏘️ Vila Girassol. Lá tem mercado, padaria, ferraria e moradores para conversar.<br>📖 História: siga as cartas da Vovó Lia! O capítulo atual aparece no canto da tela e no 📜.<br>Baú: fique de frente para ele e toque em agir para abrir o inventário.<br>Comer: selecione 🍉 e toque em agir.<br>Casa: fique de frente para a porta e toque em agir. Dentro, fique de frente para uma cama e toque em agir para dormir. Use 🛋️ Decorar para montar a casa.<br>Armário: em casa, fique de frente para o armário (ou a cômoda alta) e toque em agir para trocar de roupa. O espelho também funciona. Na aba ✂️ você cria e pinta suas próprias roupas: pinte o corpo, o cabelo e até desenhe extras em volta (chapéus, capas, asas), com sombra ☀️🌑 e cor livre 🎨. Use 💾 para guardar até 3 visuais favoritos.<br>O jogo salva sozinho a cada poucos segundos.<br>Noite: gelecas aparecem na fazenda! Bata nelas com uma ferramenta (ou arma) ou fique perto da luz do poste ou de uma tocha, que espanta elas. Dormir pula a noite.<br>📜 Missões: cumpra os pedidos e toque em 📜 para pegar moedas e sementes de prêmio.<br>🌧️ Em dias de chuva a plantação se rega sozinha.<br>Inventário (⋯): ligue o modo criativo para pegar ferramentas, sementes e itens de decoração e guardar nos slots. Em casa, com um móvel no slot, fique de frente para o chão e toque em agir para colocar. ✋ remove.<br>iPhone: Compartilhar → Adicionar à Tela de Início para abrir em tela cheia.</div>
-<div class="row"><button onclick="closeP()">Continuar</button><button onclick="togFS()">⛶ Tela cheia</button><button id="sndb" onclick="togSnd()">🔊 Som</button><button id="musb" onclick="togMus()">🎵 Música</button><button onclick="location.reload()">🚪 Sair para o menu</button></div></div></div>
+<div>Teclado: WASD/setas mover · 1-6 itens · Espaço ou E agir · V vender · B comprar · Esc menu<br>No modo criativo: toque duas vezes (ou clique duplo) em qualquer lugar da tela para se teletransportar, e o 🗺️ mapa libera todos os lugares e níveis da caverna.<br>No computador o joystick e o botão de ação ficam escondidos (use o teclado). No celular eles aparecem sozinhos.<br>Vender e comprar só perto do baú.<br>🎉 Eventos surpresa na fazenda: 🟢 Chuva de Slime (gelecas caem do céu), 🩸 Noite Sangrenta (chuva vermelha e animais bravos: acalme-os batendo com uma ferramenta) e 🪙 Chuva de Moedas (corra para pegar!).<br>🌐 Multiplayer (na versão online): veja outros jogadores no mesmo lugar, mande emojis e frases. Use um código de sala para jogar só com amigos.<br>⛏️ Caverna: desça pelos buracos com escada para ir mais fundo. Monstros atacam! Bata neles com ferramentas ou armas. A cada 10 níveis tem um CHEFÃO. De vez em quando aparece um 📦 baú de tesouro (o dourado é raro!): chegue perto e toque em agir para abrir. Depois de vencer um chefão, o elevador deixa começar mais fundo.<br>🗺️ Mapa: veja onde você está e viaje rápido para lugares já descobertos.<br>📒 Álbum: complete as páginas da coleção para ganhar prêmios.<br>🎵 A música pode ser desligada aqui embaixo.<br>🏖️ Praia: desça a escada no sul da Vila Girassol. Junte conchinhas na areia, pesque no mar (do píer ou da beira) e visite o quiosque da Marina. No mar pode vir até baú do tesouro!<br>🎣 Pesca: compre uma vara (Seu Zé ou Seu Tonho), segure-a e toque em agir de frente para o lago. Quando aparecer o ❗, toque rápido!<br>🐶 Bichinho: converse com a Dona Cida na vila para adotar. Faça carinho tocando em agir de frente para ele.<br>🌲 Floresta: suba uma das escadas no alto da fazenda. Lá tem árvores para cortar madeira com machado (renascem todo dia) e o Seu Tonho, que compra madeira. Suba as escadas da floresta para chegar na 🏘️ Vila Girassol. Lá tem mercado, padaria, ferraria e moradores para conversar.<br>📖 História: siga as cartas da Vovó Lia! O capítulo atual aparece no canto da tela e no 📜.<br>Baú: fique de frente para ele e toque em agir para abrir o inventário.<br>Comer: selecione 🍉 e toque em agir.<br>Casa: fique de frente para a porta e toque em agir. Dentro, fique de frente para uma cama e toque em agir para dormir. Use 🛋️ Decorar para montar a casa.<br>Armário: em casa, fique de frente para o armário (ou a cômoda alta) e toque em agir para trocar de roupa. O espelho também funciona. Na aba ✂️ você cria e pinta suas próprias roupas: pinte o corpo, o cabelo e até desenhe extras em volta (chapéus, capas, asas), com sombra ☀️🌑 e cor livre 🎨. Use 💾 para guardar até 3 visuais favoritos.<br>O jogo salva sozinho a cada poucos segundos.<br>Noite: gelecas aparecem na fazenda! Bata nelas com uma ferramenta (ou arma) ou fique perto da luz do poste ou de uma tocha, que espanta elas. Dormir pula a noite.<br>📜 Missões: cumpra os pedidos e toque em 📜 para pegar moedas e sementes de prêmio.<br>🌧️ Em dias de chuva a plantação se rega sozinha.<br>Inventário (⋯): ligue o modo criativo para pegar ferramentas, sementes e itens de decoração e guardar nos slots. Em casa, com um móvel no slot, fique de frente para o chão e toque em agir para colocar. ✋ remove.<br>iPhone: Compartilhar → Adicionar à Tela de Início para abrir em tela cheia.</div>
+<div class="row"><button onclick="closeP()">Continuar</button><button onclick="togFS()">⛶ Tela cheia</button></div><div class="row" style="flex-wrap:wrap;align-items:center"><span style="font-size:13px">🎉 Testar evento (modo criativo):</span><button onclick="evForce('slime')">🟢 Slime</button><button onclick="evForce('blood')">🩸 Sangrenta</button><button onclick="evForce('coin')">🪙 Moedas</button></div><div class="row"><button id="sndb" onclick="togSnd()">🔊 Som</button><button id="musb" onclick="togMus()">🎵 Música</button><button onclick="location.reload()">🚪 Sair para o menu</button></div></div></div>
 </div>
 <div id="rot">📱↔️<br>Gire o celular para jogar na horizontal</div>
 <div id="mm"><canvas id="mmc"></canvas>
@@ -263,7 +265,7 @@ body.deco #info,body.deco #menu,body.deco #qbtn,body.deco #stk,body.deco #albb,b
 <div class="mmr"><button id="mbGo">Jogar mundo</button><button id="mbNew">Criar novo mundo</button><button id="mbDel">Excluir</button><button id="mbBack">Voltar</button></div></div></div>
 <div class="mmp" id="mmNew"><div class="card"><h2>Criar novo mundo</h2><label for="mnName">Nome do mundo</label><input id="mnName" maxlength="24" autocomplete="off" autocapitalize="sentences" spellcheck="false"><label for="mnP">Personagem</label><div class="mmg"><button id="mnG0" class="on">👧 Menina</button><button id="mnG1">👦 Menino</button><input id="mnP" maxlength="12" autocomplete="off" placeholder="Nome" value="Duda"></div>
 <div class="mmr"><button id="mbMake">Criar novo mundo</button><button id="mbCancel">Cancelar</button></div></div></div>
-<div id="mmv">Fazendinha da Duda v57</div></div>
+<div id="mmv">Fazendinha da Duda v60</div></div>
 <script>
 (function(){
 const $=id=>document.getElementById(id),K='fz_worlds',LEG=['fz_house','fz_hot','fz_cr','fz_moch','fz_decor2','fz_decor'];
@@ -276,7 +278,7 @@ window.WLS={getItem:k=>{try{return localStorage.getItem(window.WP+k)}catch(e){re
 let sel=null,dc=0,dt=0,run=1,started=0;
 const pre=w=>w.id=='legacy'?'':'fzw'+w.id+'_',sorted=()=>W.slice().sort((a,b)=>(b.l||0)-(a.l||0)||(b.c||0)-(a.c||0));
 const SPL=['Plante, colha e decore!','Boa colheita!','Mu! Béé! Cocoricó!','Agora com mina!','Tem melancia!','Cuidado com a fome!','Durma na cama!','Pixel por pixel!','Roupa nova!','Cuidado com as gelecas!','Moda pixel!','O segredo do Cristal do Sol!','Agora com vila!','Au au! Miau!','Peixe dourado!','Agora com praia!','Com música!','Chefão no nível 10!'];
-const TIPS=['A cada 10 níveis da caverna tem um chefão!','Na caverna, espadas e arcos ajudam contra os monstros.','Procure baús de tesouro na caverna! Os dourados são raros.','Use o 🗺️ mapa para viajar rápido!','Complete o 📒 álbum de coleção!','Desça a escada no sul da vila para chegar na praia! 🏖️','No mar dá para pescar até baú do tesouro!','Pesque no lago da fazenda: dizem que tem peixe dourado!','Adote um bichinho com a Dona Cida, na vila.','Na floresta, corte árvores com o machado para juntar madeira 🪵!','Suba as escadas da montanha para visitar a floresta e a vila!','No mercado do Seu Zé a colheita vale mais!','Leia as cartas da Vovó Lia e descubra o segredo do Cristal do Sol!','Durma numa cama para recuperar a vida.','Abra o armário de casa para trocar a roupa da Duda.','À noite aparecem gelecas: a luz espanta elas!','Cumpra missões no 📜 para ganhar prêmios.','Crie suas próprias roupas no ✂️ do armário!','Em dia de chuva não precisa regar!','Leve uma picareta para quebrar pedras na mina.','Regue a plantação para ela crescer no dia seguinte.','Use 🛋️ Decorar para montar a casa do seu jeito.','Guarde suas colheitas no baú e venda perto dele.','Galinhas botam ovos durante a noite.','A tocha ilumina a noite na fazenda e na mina.'];
+const TIPS=['Fique de olho no céu: pode chover moedas! 🪙','Na Noite Sangrenta os animais ficam bravos. Acalme-os com uma ferramenta!','A cada 10 níveis da caverna tem um chefão!','Na caverna, espadas e arcos ajudam contra os monstros.','Procure baús de tesouro na caverna! Os dourados são raros.','Use o 🗺️ mapa para viajar rápido!','Complete o 📒 álbum de coleção!','Desça a escada no sul da vila para chegar na praia! 🏖️','No mar dá para pescar até baú do tesouro!','Pesque no lago da fazenda: dizem que tem peixe dourado!','Adote um bichinho com a Dona Cida, na vila.','Na floresta, corte árvores com o machado para juntar madeira 🪵!','Suba as escadas da montanha para visitar a floresta e a vila!','No mercado do Seu Zé a colheita vale mais!','Leia as cartas da Vovó Lia e descubra o segredo do Cristal do Sol!','Durma numa cama para recuperar a vida.','Abra o armário de casa para trocar a roupa da Duda.','À noite aparecem gelecas: a luz espanta elas!','Cumpra missões no 📜 para ganhar prêmios.','Crie suas próprias roupas no ✂️ do armário!','Em dia de chuva não precisa regar!','Leve uma picareta para quebrar pedras na mina.','Regue a plantação para ela crescer no dia seguinte.','Use 🛋️ Decorar para montar a casa do seu jeito.','Guarde suas colheitas no baú e venda perto dele.','Galinhas botam ovos durante a noite.','A tocha ilumina a noite na fazenda e na mina.'];
 $('mmSplash').textContent=SPL[Math.random()*SPL.length|0];
 let ti=Math.random()*TIPS.length|0;
 function tip(){const e=$('mmTip');e.style.opacity=0;setTimeout(()=>{e.textContent='💡 '+TIPS[ti++%TIPS.length];e.style.opacity=1},250)}
@@ -659,7 +661,7 @@ function act(){if(S.paused||S.deco)return;
  {const[dx,dy]=front();if(P.dir=='up'&&dy>=2&&dy<=3&&(dx==3||dx==4))return enter()}
  {const[bx,by]=front();if(bx==CHEST.x&&by==CHEST.y)return openChest()}
  {const[ex,ey]=front(),ek=ex+','+ey;if(EGG[ek]){delete EGG[ek];S.egg++;sfx('pick');qAdd('egg');alb('egg');toast('🥚 +1 ovo');return hud()}}
- if(mobSwat())return;
+ if(mobSwat()||evCalm())return;
  {const id0=cur();if(wpnReach(id0)){const w=wpnTarget();if(isBow(id0)||isDag(id0))return shoot(w);if(w)return wpnHit(w)}}
  let id=cur();if(potKind(id))return drinkPot(id);if(foodVal(id))return eatItem(id);
  {const[bx,by]=front(),bk=brkAt(bx,by);if(bk&&brkTry(bk,id))return}
@@ -680,12 +682,12 @@ function nextDay(){S.day++;S.rain=Math.random()<.25?1:0;while(DEAD.length){const
  for(const k in EGG)if(CK.length<8&&Math.random()<.4){const[ex,ey]=k.split(',').map(Number);CK.push({x:ex*T+16,y:ey*T+20,tx:ex*T+16,ty:ey*T+20,w:1,d:1,f:0});delete EGG[k]}
  for(const c of CK)if(Math.random()<.7){const ex=c.x/T|0,ey=c.y/T|0,k=ex+','+ey;if(!EGG[k]&&!solid[ey][ex]&&!soil[ey][ex])EGG[k]=1}
 for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(soil[y][x]==2)soil[y][x]=1;
- for(const k in crop){const c=crop[k];if(c.w&&c.s<(c.t?1:2))c.s++;c.w=false}S.t=0;mineGen();forestGen();beachGen();if(S.rain){rainWater();setTimeout(()=>toast('🌧️ Dia de chuva: a plantação se rega sozinha!'),900)}hud()}
+ for(const k in crop){const c=crop[k];if(c.w&&c.s<(c.t?1:2))c.s++;c.w=false}S.t=0;mineGen();forestGen();beachGen();if(EV.k)evEnd(1);evRoll();if(S.rain){rainWater();setTimeout(()=>toast('🌧️ Dia de chuva: a plantação se rega sozinha!'),900)}hud()}
 function hud(){
    $('hb').innerHTML=HOT.map((id,i)=>{const n=cnt(id);return `<div class="sl ${i==S.tool?'sel':''}" onpointerdown="selSlot(${i})">${icHTML(id)}${n!=null?`<b>${n}</b>`:''}</div>`}).join('')+`<div class="sl" onpointerdown="openP('inv')">⋯</div>`;
  const r=(e,n)=>[...Array(5)].map((_,i)=>`<i class="${i<n?'':'off'}" style="font-style:normal">${e}</i>`).join('');
  $('hp').innerHTML=[...Array(5)].map((_,i)=>`<img class="ht" src="${i<S.hp?HF:HE}">`).join('');$('fd').innerHTML=[...Array(5)].map((_,i)=>`<img class="mt" src="${i<S.food?MF:ME}">`).join('');
- $('cd').textContent=`${DN[(S.day-1)%7]}. ${S.day}`+(S.rain?' 🌧️':'');$('cg').textContent=`💰 ${S.money}`}
+ $('cd').textContent=`${DN[(S.day-1)%7]}. ${S.day}`+(S.rain?' 🌧️':'')+({slime:' 🟢',blood:' 🩸',coin:' 🪙'}[window.EVK]||'');$('cg').textContent=`💰 ${S.money}`}
 function survive(dt){if(S.cr){if(S.food<5||S.hp<5){S.food=5;S.hp=5;hud()}return}S.ht+=dt;
  if(S.ht>=1){S.ht-=1;S.hs=(S.hs||0)+1;
   if(S.hs%30==0&&S.food>0){S.food--;hud()}
@@ -840,7 +842,7 @@ function renderInv(keep){const t=S.itab||'bag',cr=S.cr,old=$('igrid'),sc=old?old
  if(keep)$('igrid').scrollTop=sc}
 function invPick(id){if(!S.cr)return;HOT[S.tool]=id;addBag(id);saveHot();hud();renderInv(1)}
 function invClear(){HOT[S.tool]=null;saveHot();hud();renderInv(1)}
-function togCr(){S.cr=!S.cr;if(S.cr){S.hp=5;S.food=5}saveHot();hud();renderInv(1);toast(S.cr?'✨ Modo criativo ligado: recursos infinitos, sem fome e sem dano':'Modo criativo desligado')}
+function togCr(){S.cr=!S.cr;if(S.cr){S.hp=5;S.food=5}saveHot();hud();renderInv(1);toast(S.cr?'✨ Criativo ligado: sem fome, sem dano e teletransporte (toque 2x na tela)':'Modo criativo desligado')}
 function hotPos(c,hx,hy){const it=CAT[c];let y=hy;if(it.wall){y=0;if(!canPlace(c,hx,y))y=1}return[hx,y]}
 function placeHot(c,hx,hy){const[x,y]=hotPos(c,hx,hy),a=S.dsel,b=S.dtab,f=S.dflip;S.dsel=c;S.dtab='mov';S.dflip=0;try{dTap(x,y)}finally{S.dsel=a;S.dtab=b;S.dflip=f}}
 function pickHot(hx,hy){const a=S.dsel,b=S.dtab;S.dsel=-1;S.dtab='mov';try{const n=DEC.length;dTap(hx,hy);if(DEC.length==n&&hy==2){dTap(hx,1);if(DEC.length==n)dTap(hx,0)}if(DEC.length==n)toast('Nada aqui')}finally{S.dsel=a;S.dtab=b}}
@@ -1309,11 +1311,11 @@ function hurtP(m){if((P.inv||0)>0||S.paused)return;if(S.cr){P.inv=.8;return}S.hp
  const a=Math.atan2(P.y-m.y,P.x-m.x);for(let s=24;s>0;s-=4){const nx=P.x+Math.cos(a)*s,ny=P.y+Math.sin(a)*s;if(ok(nx,ny)){P.x=nx;P.y=ny;break}}
  m.cd=1;hud();if(S.hp<=0)S.kom='A Duda foi pega pelas gelecas e acordou em casa...';else if(!MOBT.hurt){MOBT.hurt=1;toast('Ai! Ataque com uma ferramenta ou fuja para a luz!')}}
 function updMobs(dt){if(P.inv>0)P.inv-=dt;const p=nightP(),night=p>=.68;
- if(!night){if(MOBS.length){for(const m of MOBS.slice())mobMelt(m);if(p<.3)toast('☀️ Amanheceu! As gelecas derreteram.')}MOBT.warn=0;MOBT.bossN=0;return}
+ if(!night&&EV.k!=='slime'){if(MOBS.length){for(const m of MOBS.slice())mobMelt(m);if(p<.3)toast('☀️ Amanheceu! As gelecas derreteram.')}MOBT.warn=0;MOBT.bossN=0;return}
  if(storyIs('boss')&&!MOBT.bossN&&nightP()>.72&&!MOBS.some(m=>m.boss)){MOBT.bossN=1;bossSpawn()}
  for(const m of MOBS)if(m.boss)bossUpd(m,dt);
- if(!MOBT.warn){MOBT.warn=1;toast('🌙 Anoiteceu... cuidado com as gelecas! A luz espanta elas.')}
- const max=Math.min(7,2+Math.floor(S.day/2));MOBT.sp-=dt;if(MOBT.sp<=0){MOBT.sp=3+Math.random()*3;if(MOBS.length<max)mobSpawn()}
+ if(night&&!MOBT.warn){MOBT.warn=1;toast('🌙 Anoiteceu... cuidado com as gelecas! A luz espanta elas.')}
+ const max=Math.min(7,2+Math.floor(S.day/2));MOBT.sp-=night?dt:0;if(MOBT.sp<=0){MOBT.sp=3+Math.random()*3;if(MOBS.length<max)mobSpawn()}
  const L=lights();
  for(const m of MOBS){m.f+=dt;if(m.red>0)m.red-=dt;if(m.hb>0)m.hb-=dt;if(m.rise<1)m.rise=Math.min(1,m.rise+dt*1.5);
   if(m.hop>0){m.hop-=dt;const k=1-m.hop/.45;m.z=Math.sin(Math.PI*Math.min(1,k))*7;const nx=m.x+m.hx*dt,ny=m.y+m.hy*dt;if(gfree(nx,ny)){m.x=nx;m.y=ny}else m.hop=Math.min(m.hop,.05);if(m.hop<=0){m.z=0;m.cd=.35+Math.random()*.5}}
@@ -2041,7 +2043,7 @@ const _=null,TRK={
  mine:{bpm:78,w:'triangle',root:64,br:40,mel:[0,_,_,3,_,_,2,_,-2,_,_,_,0,_,_,_,3,_,_,5,_,_,3,_,2,_,_,_,-5,_,_,_],ch:[0,-4,3,-5,0,-4,-2,0],hat:0},
  home:{bpm:84,w:'triangle',root:72,br:48,mel:[7,_,4,_,7,_,4,_,9,_,7,_,4,_,_,_,5,_,4,_,2,_,4,_,0,_,_,_,_,_,_,_],ch:[0,9,5,7,0,9,5,0],hat:0}};
 const mhz=m=>440*Math.pow(2,(m-69)/12);
-function musTrack(){const sc=S.scene,p=S.t/DAYLEN;if(sc=='home'||sc=='mine')return sc;if(p>.7)return'night';return{farm:'farm',town:'town',forest:'forest',beach:'beach'}[sc]||'farm'}
+function musTrack(){const sc=S.scene,p=S.t/DAYLEN;if(window.EVK=='blood'&&p>.66&&sc!='home')return'mine';if(sc=='home'||sc=='mine')return sc;if(p>.7)return'night';return{farm:'farm',town:'town',forest:'forest',beach:'beach'}[sc]||'farm'}
 function musNote(t,f,d,w,v){const o=AC.createOscillator(),gn=AC.createGain();o.type=w;o.frequency.value=f;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn).connect(MUSX.bus);o.start(t);o.stop(t+d+.05)}
 function musNoise(t,d,v,fq){const b=AC.createBuffer(1,Math.max(1,AC.sampleRate*d|0),AC.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;const s=AC.createBufferSource();s.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=fq;const gn=AC.createGain();gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(gn).connect(MUSX.bus);s.start(t)}
 function musTick(){if(!MUSX.on||!AC||document.hidden)return;if(!MUSX.bus){MUSX.bus=AC.createGain();MUSX.bus.gain.value=.55;MUSX.bus.connect(AC.destination)}
@@ -2077,11 +2079,11 @@ function albClaim(i){if((S.alr||0)>>i&1)return;S.alr=(S.alr||0)|(1<<i);S.money+=
 const MAPN=[['town','🏘️','Vila Girassol',50,16,()=>S.tv],['beach','🏖️','Praia do Sol',84,30,()=>S.bv],['forest','🌲','Floresta',50,46,()=>S.fv],['mine','⛏️','Mina',16,58,()=>S.mv],['farm','🌾','Fazenda',50,76,()=>1],['home','🏠','Casa',20,88,()=>1]];
 const MAPL=[['farm','forest'],['forest','town'],['town','beach'],['farm','mine'],['farm','home']];
 function openMap(){S.paused=true;jr();$('mapp').style.display='flex';sfx('ui');renderMap()}
-function renderMap(){const pos=Object.fromEntries(MAPN.map(n=>[n[0],n]));
+function renderMap(){$('maph').textContent=S.cr?'✨ Criativo: todos os lugares liberados! Dica: toque 2x na tela para teletransportar':'Toque num lugar já descoberto para viajar';const pos=Object.fromEntries(MAPN.map(n=>[n[0],n]));
  let h='<svg viewBox="0 0 100 100" preserveAspectRatio="none">'+MAPL.map(([a,b])=>{const A=pos[a],B=pos[b],ok2=A[5]()&&B[5]();return `<line x1="${A[3]}" y1="${A[4]}" x2="${B[3]}" y2="${B[4]}" stroke="${ok2?'#8a5a2b':'#c9a878'}" stroke-width="1.6" stroke-dasharray="${ok2?'0':'2 2'}" vector-effect="non-scaling-stroke"/>`}).join('')+'</svg>';
- h+=MAPN.map(([id,e,n,x,y,v])=>{const here=S.scene===id,vis=v();return `<div class="mn ${here?'here':''} ${vis?'':'lock'}" style="left:${x}%;top:${y}%" onpointerdown="mapGo('${id}')"><span>${vis?e:'❓'}</span><small>${vis?n:'???'}</small>${here?'<i>📍 Você</i>':''}</div>`}).join('');
+ h+=MAPN.map(([id,e,n,x,y,v])=>{const here=S.scene===id,vis=v()||S.cr;return `<div class="mn ${here?'here':''} ${vis?'':'lock'}" style="left:${x}%;top:${y}%" onpointerdown="mapGo('${id}')"><span>${vis?e:'❓'}</span><small>${vis?n:'???'}</small>${here?'<i>📍 Você</i>':''}</div>`}).join('');
  $('mapw').innerHTML=h}
-function mapGo(id){const n=MAPN.find(n=>n[0]==id);if(!n[5]())return toast('Você ainda não descobriu esse lugar!');if(S.scene===id){closeP();return}
+function mapGo(id){const n=MAPN.find(n=>n[0]==id);if(!n[5]()&&!S.cr)return toast('Você ainda não descobriu esse lugar!');if(S.scene===id){closeP();return}
  closeP();sfx('door');FISH.st=0;fade(()=>{S.scene=id;TG=null;
   if(id=='farm'){P.x=4*T;P.y=4*T+16;P.dir='down'}else if(id=='home'){P.x=RW/2*T;P.y=(RH-2)*T+16;P.dir='up'}else if(id=='mine'){P.x=MNW/2*T+16;P.y=(MNH-2)*T+16;P.dir='up'}
   else if(id=='forest'){P.x=14*T;P.y=13*T+8;P.dir='down'}else if(id=='town'){P.x=17*T;P.y=13*T+8;P.dir='down'}else{P.x=12*T;P.y=7*T;P.dir='down'}
@@ -2148,7 +2150,7 @@ function goDown(){sfx('door');fade(()=>{genLevel(S.ml+1);P.x=MNW/2*T+16;P.y=(MNH
  setTimeout(()=>{if(isBossLv(S.ml)){toast('⚠️ Nível '+S.ml+': NÍVEL DO CHEFÃO!');sfx('err');const b=CMOBS.find(m=>m.boss);if(b)say([['n','O chão treme... algo enorme mora neste nível!'],['n',b.nm+' apareceu! Derrote-o para continuar descendo.']])}else toast('⛏️ Nível '+S.ml)},450)})}
 function goMine(n){closeP();sfx('door');S.mv=1;fade(()=>{genLevel(n);S.scene='mine';P.x=MNW/2*T+16;P.y=(MNH-2)*T+16;P.dir='up';TG=null;
  const pk=[...HOT,...MOCH].some(i=>typeof i=='string'&&i.startsWith('i:13:'));setTimeout(()=>toast(isBossLv(n)?'⚠️ Nível '+n+': chefão!':'⛏️ Mina — nível '+n+(pk?'':' · leve uma picareta!')),600)})}
-enterMine=function(){const max=S.mb||0;if(max<1)return goMine(1);S.paused=true;jr();P.y=Math.max(P.y,2*T+12);P.dir='down';
+enterMine=function(){const max=S.cr?Math.max(S.mb||0,9):(S.mb||0);if(max<1)return goMine(1);S.paused=true;jr();P.y=Math.max(P.y,2*T+12);P.dir='down';
  $('elevl').innerHTML=[...Array(max+1)].map((_,i)=>`<button onpointerdown="goMine(${i*10+1})">${i?'⬇ Nível '+(i*10+1):'⛏️ Nível 1'}</button>`).join('');$('elev').style.display='flex';sfx('ui')};
 const _actMine=actMine;actMine=function(){if(cAttack())return;if(chestTry())return;_actMine()};
 // desenho
@@ -2259,7 +2261,71 @@ function dlgPortrait(w,emoji){const el=$('dlgp'),L=faceLook(w),sh=L=='me'?(PIMG|
 // começar o jogo dentro de casa
 (function(){const nova=WLS.getItem('fz_save')==null;S.scene='home';P.dir='down';for(const[x,y]of[[RW/2*T,4*T+16],[(RW/2+1)*T,4*T+16],[RW/2*T,(RH-2)*T+16]]){P.x=x;P.y=y;if(ok(x,y))break}
  setTimeout(()=>{if(!DLG.on)toast(nova?'🏠 Você está em casa! Saia pela porta lá embaixo para ver a fazenda.':'🏠 Bom dia! Você acordou em casa.')},nova?7000:900)})();
+// ===== PC ou celular: no PC some o joystick e o botão de ação (joga pelo teclado) =====
+function isTouchDev(){try{const coarse=matchMedia('(pointer:coarse)').matches,hoverNone=matchMedia('(hover:none)').matches;return coarse||(hoverNone&&navigator.maxTouchPoints>0)||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)}catch(e){return'ontouchstart'in window}}
+function setDev(pc){document.body.classList.toggle('pc',pc);try{fit()}catch(e){}}
+setDev(!isTouchDev());
+// se tocar na tela (notebook com tela touch), mostra os controles; se usar o teclado, esconde de novo
+addEventListener('touchstart',()=>{if(document.body.classList.contains('pc'))setDev(false)},{passive:true});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('pc')&&!isTouchDev()&&/^(w|a|s|d|arrow)/i.test(e.key))setDev(true)});
+if(document.body.classList.contains('pc')&&!WLS.getItem('fz_kbtip')){setTimeout(()=>{if(!DLG.on)toast('⌨️ No PC: WASD ou setas para andar · E ou Espaço para agir · 1-6 itens');try{WLS.setItem('fz_kbtip','1')}catch(e){}},9000)}
+// ===== EVENTOS: Chuva de Slime, Noite Sangrenta e Chuva de Moedas =====
+const EV={k:null,t:0,dur:0,sp:0,fall:[],coins:[],pt:[],last:performance.now(),csfx:0};window.EVK='';
+const EVN={slime:['🟢','Chuva de Slime!','Gelecas estão caindo do céu na fazenda!'],blood:['🩸','Noite Sangrenta!','Chuva vermelha... os animais da fazenda ficaram bravos! Acalme-os com uma ferramenta.'],coin:['🪙','Chuva de Moedas!','Moedas caindo do céu na fazenda! Corra para pegar!']};
+function evRoll(){S.evp=null;if(S.day<2)return;const r=Math.random();
+ if(r<.1)S.evp={k:'blood',at:.7};else if(r<.22)S.evp={k:'slime',at:.15+Math.random()*.3};else if(r<.32)S.evp={k:'coin',at:.1+Math.random()*.35}}
+function evStart(k){if(EV.k)evEnd(1);EV.k=k;window.EVK=k;EV.t=0;EV.dur=k=='slime'?45:k=='coin'?28:9999;EV.sp=0;S.evp=null;const n=EVN[k];
+ const b=$('evb');b.innerHTML='<span>'+n[0]+'</span><b>'+n[1]+'</b><small>'+n[2]+'</small>';b.className='ov show '+k;clearTimeout(EV.bt);EV.bt=setTimeout(()=>b.className='ov',4200);
+ sfx(k=='coin'?'coin':k=='blood'?'err':'brk');if(k=='blood'){MOBT.sp=1}hud()}
+function evEnd(quiet){const k=EV.k;EV.k=null;window.EVK='';EV.fall=[];if(k=='coin')EV.coins=[];for(const c of CK.concat(LIVE))c.angry=0;if(!quiet&&k&&k!='blood')toast(EVN[k][0]+' A '+EVN[k][1].replace('!','').toLowerCase()+' acabou.');hud()}
+function evTick(dt){if(S.paused)return;const p=S.t/DAYLEN;
+ if(!EV.k&&S.evp&&p>=S.evp.at)evStart(S.evp.k);if(!EV.k)return;EV.t+=dt;if(EV.k!='blood'&&EV.t>EV.dur)return evEnd();
+ if(S.scene!=='farm')return;
+ if(EV.k=='slime'){EV.sp-=dt;if(EV.sp<=0&&MOBS.length+EV.fall.length<10){EV.sp=1.1+Math.random();for(let k=0;k<20;k++){const x=P.x+(Math.random()-.5)*VW*.9,y=P.y+(Math.random()-.5)*VH*.8;if(gfree(x,y)&&Math.hypot(x-P.x,y-P.y)>T*2){EV.fall.push({x,y,t:0});break}}}
+  for(let i=EV.fall.length-1;i>=0;i--){const f=EV.fall[i];f.t+=dt;if(f.t>=1){EV.fall.splice(i,1);const v=Math.random()<.25?1:0,hp=v?4:2;MOBS.push({mob:1,k:'slime',v,x:f.x,y:f.y,hp,mhp:hp,cd:.6,hop:0,hx:0,hy:0,z:0,f:0,face:1,rise:1});burst(f.x,f.y-4,['#5ccf5a','#b8f5a8','#fff'],14,40);sfx('hit')}}}
+ if(EV.k=='coin'){EV.sp-=dt;if(EV.sp<=0){EV.sp=.18;for(let k=0;k<10;k++){const x=P.x+(Math.random()-.5)*VW*.95,y=P.y+(Math.random()-.5)*VH*.9;if(gfree(x,y)){EV.coins.push({x,y,t:0,v:Math.random()<.1?5:1,life:18});break}}}
+  for(let i=EV.coins.length-1;i>=0;i--){const c=EV.coins[i];c.t+=dt;c.life-=dt;if(c.life<=0){EV.coins.splice(i,1);continue}
+   if(c.t>.8&&Math.hypot(P.x-c.x,P.y+6-c.y)<32){EV.coins.splice(i,1);S.money+=c.v;burst(c.x,c.y-6,['#ffd84a','#fff6b0'],c.v>1?12:5,25);const n=performance.now();if(n-EV.csfx>90){EV.csfx=n;sfx('coin')}hud()}}}
+ if(EV.k=='blood'&&p>.66){if(MOBT.sp>1.6)MOBT.sp=1.6;
+  for(const c of CK.concat(LIVE)){if(c.calm>0){c.calm-=dt;c.angry=0;continue}const dx=P.x-c.x,dy=P.y-c.y,m=Math.hypot(dx,dy);c.angry=m<T*7?1:0;if(!c.angry)continue;
+   c.tx=P.x;c.ty=P.y;c.w=0;const sp=(c.k=='chicken'||!c.k?40:32)*dt,nx=c.x+dx/m*sp,ny=c.y+dy/m*sp;if(gfree(nx,ny)){c.x=nx;c.y=ny;c.d=dx>0?1:-1}
+   if(m<16)hurtP(c)}}}
+function evCalm(){if(EV.k!=='blood'||S.scene!=='farm')return false;const d=DIR[P.dir];let best=null,bd=1e9;
+ for(const c of CK.concat(LIVE)){if(!c.angry)continue;const dx=c.x-P.x,dy=c.y-P.y,f=dx*d[0]+dy*d[1],l=Math.abs(dx*d[1]-dy*d[0]);if(f>-6&&f<T*1.6&&l<T&&f<bd){bd=f;best=c}}
+ if(!best)return false;best.calm=20;best.angry=0;best.w=3;best.st='idle';sfx('pick');burst(best.x,best.y-14,['#bfeeff','#fff','#ffc0d0'],10,25);toast('😴 Acalmou! Ele não vai mais te perseguir.');return true}
+// desenho: no mundo (sombras de slimes caindo, moedas) e na tela (chuvas coloridas)
+function evWorld(){if(!EV.k||S.scene!=='farm')return;const tm=performance.now()/1000;
+ for(const f of EV.fall){const k=Math.min(1,f.t);g.fillStyle=`rgba(0,0,0,${.1+.25*k})`;g.beginPath();g.ellipse(f.x,f.y+1,4+9*k,1.5+2.5*k,0,0,7);g.fill();
+  const y=f.y-(1-k)*180;g.fillStyle='#222034';g.fillRect(f.x-8,y-12,16,12);g.fillStyle='#5ccf5a';g.fillRect(f.x-7,y-11,14,10);g.fillStyle='#b8f5a8';g.fillRect(f.x-5,y-9,3,2);g.fillStyle='#222034';g.fillRect(f.x-4,y-7,2,3);g.fillRect(f.x+2,y-7,2,3)}
+ for(const c of EV.coins){const k=Math.min(1,c.t/.8),bo=c.t>.8?Math.abs(Math.sin((c.t-.8)*9))*Math.max(0,3-(c.t-.8)*6):0,y=c.y-(1-k)*200-bo;if(c.life<3&&(tm*8|0)%2)continue;
+  g.fillStyle=`rgba(0,0,0,${.12+.15*k})`;g.beginPath();g.ellipse(c.x,c.y+1,3+3*k,1.5+1*k,0,0,7);g.fill();const w=Math.max(1,Math.round(Math.abs(Math.cos(tm*6+c.x))*(c.v>1?7:5))),h=c.v>1?9:7;
+  g.fillStyle='#222034';g.fillRect(Math.round(c.x-w/2)-1,Math.round(y-h)-1,w+2,h+2);g.fillStyle=c.v>1?'#ff8a1e':'#f2c230';g.fillRect(Math.round(c.x-w/2),Math.round(y-h),w,h);g.fillStyle='#fff6b0';g.fillRect(Math.round(c.x-w/2),Math.round(y-h),Math.max(1,w/2|0),2)}}
+function evDraw(){if(!EV.k)return;const n=performance.now(),dt=Math.min(.05,(n-EV.last)/1000);EV.last=n;
+ if(EV.k=='blood'){g.globalCompositeOperation='multiply';g.fillStyle='rgb(255,150,150)';g.fillRect(0,0,VW,VH);g.globalCompositeOperation='source-over';g.fillStyle='rgba(150,0,20,.12)';g.fillRect(0,0,VW,VH);
+  const mx=VW*.82,my=VH*.16;g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(mx,my,0,mx,my,46);gr.addColorStop(0,'rgba(255,60,60,.55)');gr.addColorStop(1,'rgba(255,0,0,0)');g.fillStyle=gr;g.fillRect(mx-46,my-46,92,92);g.restore();
+  g.fillStyle='#c8202a';g.beginPath();g.arc(mx,my,13,0,7);g.fill();g.fillStyle='#e8404a';g.beginPath();g.arc(mx-3,my-3,9,0,7);g.fill()}
+ const want=EV.k=='coin'?40:EV.k=='slime'?55:Math.round(VW*VH/1100);while(EV.pt.length<want)EV.pt.push({x:Math.random()*VW,y:Math.random()*VH,v:EV.k=='coin'?90+Math.random()*60:EV.k=='slime'?150+Math.random()*80:280+Math.random()*120,r:Math.random()*6});EV.pt.length=Math.min(EV.pt.length,want);
+ for(const q of EV.pt){q.y+=q.v*dt;q.x-=q.v*dt*(EV.k=='blood'?.12:.04);if(q.y>VH+10){q.y=-10;q.x=Math.random()*VW}const x=Math.round(q.x),y=Math.round(q.y);
+  if(EV.k=='blood'){g.fillStyle='rgba(220,30,40,.8)';g.fillRect(x,y,1,9)}
+  else if(EV.k=='slime'){g.fillStyle='rgba(60,200,80,.85)';g.fillRect(x-1,y,3,5);g.fillRect(x,y-2,1,2);g.fillStyle='rgba(200,255,200,.8)';g.fillRect(x-1,y+1,1,1)}
+  else{const w=Math.max(1,Math.round(Math.abs(Math.cos(n/150+q.r))*5));g.fillStyle='#8a6a1a';g.fillRect(x-Math.floor(w/2)-1,y-1,w+2,7);g.fillStyle='#f2c230';g.fillRect(x-Math.floor(w/2),y,w,5);if(Math.sin(n/90+q.r)>.9){g.fillStyle='#fff';g.fillRect(x+3,y-3,2,2)}}}}
+const _drawRainEV=drawRain;drawRain=function(){_drawRainEV();evDraw()};
+const _drawFxEV=drawFx;drawFx=function(){_drawFxEV();evWorld()};
+const _drawAniEV=drawAni;drawAni=function(c){_drawAniEV(c);if(c.angry&&!c.dead){const k=c.k||'chicken',x=Math.round(c.x)+(c.d<0?-1:1)*(k=='chicken'?5:11),y=Math.round(c.y)-(k=='chicken'?16:24),f=.6+.4*Math.sin(performance.now()/120);g.fillStyle=`rgba(255,40,40,${f})`;g.fillRect(x-1,y,3,2);g.fillStyle='rgba(255,40,40,.25)';g.fillRect(x-3,y-2,7,6)}
+ else if(c.calm>0&&!c.mob){const x=Math.round(c.x),y=Math.round(c.y)-30;g.font='10px system-ui';g.textAlign='center';g.fillText('💤',x+Math.sin(performance.now()/400)*3,y)}};
+function evForce(k){if(!S.cr)return toast('✨ Ligue o modo criativo (no ⋯) para testar eventos');closeP();if(k=='blood'&&S.t/DAYLEN<.7)S.t=DAYLEN*.72;if(k!='blood'&&S.t/DAYLEN>.6)S.t=DAYLEN*.2;evStart(k)}
+// ===== modo criativo: teleporte (toque duas vezes / clique duplo em qualquer lugar) =====
+function scrToWorld(cx,cy){const r=cv.getBoundingClientRect(),lx=(cx-r.left)*VW/r.width,ly=(cy-r.top)*VH/r.height;
+ if(S.scene==='home'){const v=homeView();return[(lx-v.ox)/v.z,(ly-v.oy)/v.z]}
+ const dims={farm:[W,H],mine:[MNW,MNH],town:[TW,TH],forest:[FW,FH],beach:[BW,BH]}[S.scene];if(!dims)return null;
+ const cl=(p,len,vw)=>len<=vw?(len-vw)/2:Math.max(0,Math.min(len-vw,p-vw/2)),camX=Math.round(cl(P.x,dims[0]*T,VW)),camY=Math.round(cl(P.y,dims[1]*T,VH));return[lx+camX,ly+camY]}
+function tpTo(cx,cy){if(!S.cr||S.paused||S.deco)return;const w=scrToWorld(cx,cy);if(!w)return;let[x,y]=w;y+=8;let spot=null;
+ for(let r=0;r<=48&&!spot;r+=8)for(let a=0;a<6.283&&!spot;a+=r?Math.PI/8:7){const nx=x+Math.cos(a)*r,ny=y+Math.sin(a)*r;if(ok(nx,ny))spot=[nx,ny]}
+ if(!spot)return toast('✨ Não dá para ir aí');burst(P.x,P.y-12,['#d9a8ff','#fff','#8fd0ff'],14,40);P.x=spot[0];P.y=spot[1];TG=null;FISH.st=0;
+ burst(P.x,P.y-12,['#d9a8ff','#fff','#ffd84a'],20,50);sfx('shoot');if(S.pet)petPlace()}
+{let lt=0,lx=0,ly=0;cv.addEventListener('pointerup',e=>{if(!S.cr||e.pointerType=='mouse')return;const n=performance.now();if(n-lt<320&&Math.hypot(e.clientX-lx,e.clientY-ly)<30){lt=0;tpTo(e.clientX,e.clientY)}else{lt=n;lx=e.clientX;ly=e.clientY}});
+ cv.addEventListener('dblclick',e=>{e.preventDefault();tpTo(e.clientX,e.clientY)})}
 whoSync();
 let last=performance.now();hud();
-(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;chestAnim(dt);wardTick(dt);atTick(dt);dlgTick(dt);storyTick();petTick(dt);fishTick(dt);mpTick(dt);if(!S.paused)update(dt);draw();requestAnimationFrame(loop)})(last);
+(function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;chestAnim(dt);wardTick(dt);atTick(dt);dlgTick(dt);storyTick();petTick(dt);fishTick(dt);mpTick(dt);evTick(dt);if(!S.paused)update(dt);draw();requestAnimationFrame(loop)})(last);
 </script></body></html>
