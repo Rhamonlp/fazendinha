@@ -85,6 +85,9 @@ body.deco #info,body.deco #menu,body.deco #qbtn,body.deco #stk,body.deco #albb,b
 .cro{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;background:#0001;border-radius:8px}.crn{flex:1;min-width:0}.crn small{display:block;font-size:11px;opacity:.75}
 .cri{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.cri span{display:flex;align-items:center;gap:2px;font-size:11px;font-weight:bold;background:#fff8;border:1px solid #6fa84a;border-radius:6px;padding:0 5px 0 2px;color:#2f5a17}.cri span.no{border-color:#c0392b;color:#b3261e;background:#ffe3df}.cri em{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
 .crr>button{font-size:13px;padding:6px 10px;flex-shrink:0}.crr>button.no{opacity:.5}
+#mailp>div{width:min(97vw,700px);height:92dvh;box-sizing:border-box;padding:8px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}#mailp h3{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}#mailp h3 span{font-size:12px;font-weight:400;flex:1;text-align:right;opacity:.8}
+#mailx{display:flex;gap:8px;flex:1;min-height:0}.mll{width:38%;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:4px}.mll button{display:grid;grid-template-columns:auto 1fr;column-gap:6px;text-align:left;padding:4px 6px;font-size:12px;align-items:center}.mll button span{grid-row:span 2;font-size:20px}.mll button b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}.mll button small{font-size:10px;opacity:.7}.mll button.on{background:#ffe14a;border-color:#8a5a12}.mll button.nw b::before{content:'● ';color:#e03030}
+.mlr{flex:1;overflow-y:auto;touch-action:pan-y;min-width:0}.mlp{background:#fffaf0 repeating-linear-gradient(#fffaf0 0 21px,#e8dcc4 21px 22px);border:2px solid #c9a46a;border-radius:6px;padding:10px 14px;box-shadow:2px 3px 0 #0002;color:#3b1f08;font-family:Georgia,serif}.mlp h4{margin:0 0 6px;font-size:14px}.mlp p{margin:0;font-size:13px;line-height:22px}.mlg{margin-top:10px;font-family:inherit}.mlg button{font-size:13px;background:#9bd36f;border-color:#3f6b1e}.mlz{margin:auto;font-size:16px}
 #achb{top:calc(8px + env(safe-area-inset-top,0px));left:calc(50% + 138px);font-size:20px;padding:4px 12px}#achb[data-n]::after{content:attr(data-n);position:absolute;right:-8px;bottom:-8px;font-size:10px;background:#3b1f08;color:#ffe14a;border-radius:6px;padding:0 3px}body.deco #achb{display:none}
 #achp>div{width:min(96vw,620px);max-height:94dvh;box-sizing:border-box;padding:8px 12px;display:flex;flex-direction:column;gap:6px;overflow:hidden}#achp h3{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}#achp h3 span{font-size:12px;font-weight:400;flex:1;text-align:right}
 #achl .fr{background:#ffe3ec;border:2px solid #d9668a;border-radius:8px;padding:5px 8px}#achl .fr>small{display:block}.frg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;margin-top:4px}.frg>div{display:grid;grid-template-columns:auto 1fr;column-gap:5px;align-items:center;background:#fff8;border-radius:6px;padding:2px 5px}.frg span{grid-row:span 3;font-size:22px}.frg b{font-size:12px}.frg i{font-style:normal;color:#e0245e;font-size:13px;letter-spacing:1px}.frg u{text-decoration:none;color:#0003}.frg small{font-size:10px!important}
@@ -290,6 +293,7 @@ body.deco #info,body.deco #menu,body.deco #qbtn,body.deco #stk,body.deco #albb,b
 <div class="row"><button style="background:#9bd36f;border-color:#3f6b1e;box-shadow:inset 0 -3px #6fa84a" onpointerdown="petAdopt()">💕 Adotar</button><button onpointerdown="$('petp').style.display='none';S.paused=false">Agora não</button></div></div></div>
 <div class="pn" id="album"><div><h3><b>📒 Álbum de coleção</b><span id="albh"></span><button onpointerdown="closeP()">✖</button></h3><div id="albl"></div></div></div>
 <div class="pn" id="crfp"><div><h3><b>⚒️ Bancada de criação</b><span>Junte materiais e crie suas coisas!</span><button onpointerdown="closeP()">✖</button></h3><div id="crfx"></div></div></div>
+<div class="pn" id="mailp"><div><h3><b>📬 Caixa de correio</b><span>Cartas da Vovó e dos amigos</span><button onpointerdown="closeP()">✖</button></h3><div id="mailx"></div></div></div>
 <div class="pn" id="achp"><div><h3><b>🏆 Conquistas</b><span id="achh"></span><button onpointerdown="closeP()">✖</button></h3><div id="achl"></div></div></div>
 <div class="pn" id="mapp"><div><h3><b>🗺️ Mapa</b><small id="maph">Toque num lugar já descoberto para viajar</small><button onpointerdown="closeP()">✖</button></h3><div id="mapw"></div></div></div>
 <div class="pn" id="elev"><div><h3 style="margin:0 0 6px">🛗 Elevador da mina</h3><div style="font-size:13px;margin-bottom:6px">Escolha o nível para começar:</div><div id="elevl"></div><div class="row"><button onpointerdown="closeP()">Cancelar</button></div></div></div>
@@ -307,7 +311,7 @@ body.deco #info,body.deco #menu,body.deco #qbtn,body.deco #stk,body.deco #albb,b
 <div class="mmr"><button id="mbGo">Jogar mundo</button><button id="mbNew">Criar novo mundo</button><button id="mbDel">Excluir</button><button id="mbBack">Voltar</button></div></div></div>
 <div class="mmp" id="mmNew"><div class="card"><h2>Criar novo mundo</h2><label for="mnName">Nome do mundo</label><input id="mnName" maxlength="24" autocomplete="off" autocapitalize="sentences" spellcheck="false"><label for="mnP">Personagem</label><div class="mmg"><button id="mnG0" class="on">👧 Menina</button><button id="mnG1">👦 Menino</button><input id="mnP" maxlength="12" autocomplete="off" placeholder="Nome" value="Duda"></div>
 <div class="mmr"><button id="mbMake">Criar novo mundo</button><button id="mbCancel">Cancelar</button></div></div></div>
-<div id="mmv">Fazendinha da Duda v69</div></div>
+<div id="mmv">Fazendinha da Duda v70</div></div>
 <script>
 (function(){
 const $=id=>document.getElementById(id),K='fz_worlds',LEG=['fz_house','fz_hot','fz_cr','fz_moch','fz_decor2','fz_decor'];
@@ -1679,7 +1683,7 @@ $('acol').addEventListener('input',e=>{if(!ED||!ED.px)return;ED.col=e.target.val
 // ===== salvar progresso da fazenda =====
 const BRKID=b=>b.k+':'+b.tl[0][0]+','+b.tl[0][1];let GONE=[];
 function saveGame(){try{const N=['seeds','harv','cs','car','egg','money','day','t','hp','food','hs','ql','rain','tv','wood','fv','fa','fb','fc','fd','pd','sa','sb','sc','shell','bv','mv','alr','mdeep','mb'],o={};N.forEach(k=>o[k]=+S[k]||0);
- const d={v:1,S:o,chest:S.chest,q:S.q,pet:S.pet||null,wild:S.wild||null,npc:S.npc||null,fr:S.fr||null,mat:S.mat||null,ach:S.ach||null,eq:S.eq||{},al:S.al||{},st:{c:S.sc,p:S.sp,i:S.si?1:0},soil:soil.map(r=>r.join('')).join('|'),pth:pth.map(r=>r.join('')).join('|'),crop,egg:Object.keys(EGG),
+ const d={v:1,S:o,chest:S.chest,q:S.q,pet:S.pet||null,mail:S.mail||null,sprl:S.sprl||null,wild:S.wild||null,npc:S.npc||null,fr:S.fr||null,mat:S.mat||null,ach:S.ach||null,eq:S.eq||{},al:S.al||{},st:{c:S.sc,p:S.sp,i:S.si?1:0},soil:soil.map(r=>r.join('')).join('|'),pth:pth.map(r=>r.join('')).join('|'),crop,egg:Object.keys(EGG),
   ck:CK.map(c=>[c.x|0,c.y|0]),gnd:GND.map(g=>[g.id,g.x|0,g.y|0,g.sc]),gone:GONE,p:S.scene=='farm'?[P.x|0,P.y|0,P.dir]:null};
  WLS.setItem('fz_save',JSON.stringify(d));
  if(window.FZW){const Wd=JSON.parse(localStorage.getItem('fz_worlds')||'[]'),w=Wd.find(x=>x.id==FZW.id);if(w){w.d=S.day;w.m=S.money;w.l=Date.now();localStorage.setItem('fz_worlds',JSON.stringify(Wd))}}}catch(e){}}
@@ -1699,6 +1703,8 @@ function loadGame(){let d=null;try{d=JSON.parse(WLS.getItem('fz_save')||'null')}
  if(d.fr&&typeof d.fr=='object'){S.fr={};for(const k in d.fr)if(/^[a-z]{2,6}$/.test(k)&&d.fr[k]&&typeof d.fr[k]=='object')S.fr[k]={h:Math.min(10,Math.max(0,+d.fr[k].h|0)),d:+d.fr[k].d|0}}
  if(d.npc&&typeof d.npc=='object'){S.npc={_d:+d.npc._d|0};for(const k in d.npc){if(!/^[a-z]{2,6}$/.test(k))continue;const v=d.npc[k];if(!v||typeof v!='object')continue;const o={e:(+v.e|0)&7};if(typeof v.lg=='string')o.lg=v.lg.slice(0,40);o.lgd=+v.lgd|0;o.lgs=v.lgs?1:0;if(v.rq&&typeof v.rq=='object'&&typeof v.rq.k=='string'&&/^(wood|harv|car|egg|shell|i:\d{1,2}:\d)$/.test(v.rq.k))o.rq={k:v.rq.k,q:Math.min(20,Math.max(1,+v.rq.q|0)),d:+v.rq.d|0};S.npc[k]=o}}
  if(d.wild&&typeof d.wild=='object'){S.wild={};for(const k in d.wild)if(/^[a-z]{2,10}$/.test(k))S.wild[k]=1}
+ if(Array.isArray(d.mail)){S.mail=d.mail.slice(0,20).filter(m=>m&&typeof m=='object').map(m=>({f:String(m.f||'v').slice(0,8),t:String(m.t||'').slice(0,80),b:String(m.b||'').slice(0,600),g:m.g&&typeof m.g=='object'&&typeof m.g.k=='string'?{k:m.g.k.slice(0,10),q:Math.min(200,Math.max(0,+m.g.q|0))}:null,r:m.r?1:0,gt:m.gt?1:0,day:+m.day|0}))}
+ if(Array.isArray(d.sprl))S.sprl=d.sprl.slice(0,60).filter(p=>Array.isArray(p)).map(p=>[p[0]|0,p[1]|0]);
  if(d.al&&typeof d.al=='object'){S.al={};for(const k in d.al)if(typeof d.al[k]=='number')S.al[k]=d.al[k]|0}
   if(d.pet&&(d.pet.k=='dog'||d.pet.k=='cat')&&d.pet.c>=0&&d.pet.c<6)S.pet={k:d.pet.k,c:d.pet.c|0,n:String(d.pet.n||'Rex').slice(0,12)};
   if(d.st&&typeof d.st=='object'){S.sc=Math.max(0,Math.min(CH.length,d.st.c|0));S.sp={};for(const k in d.st.p||{})if(GL2[k])S.sp[k]=d.st.p[k]|0;S.si=!!d.st.i}
@@ -2822,4 +2828,67 @@ function wSpr(a,x,y,tm){const R=(dx,dy,w,h,c)=>{g.fillStyle=c;g.fillRect(dx,dy,w
 {const _ar=achRender;achRender=function(){_ar();const fr=document.querySelector('#achl .fr');if(!fr)return;const W0=S.wild||{},K=Object.keys(WSP);
  fr.insertAdjacentHTML('afterend',`<div class="fr" style="background:#e3f5ff;border-color:#5aa8d0"><b>🔍 Animais da natureza (${Object.keys(W0).length}/${K.length})</b><small>Chegue pertinho para descobrir. Alguns só aparecem à noite, em certas estações ou em lugares especiais!</small><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px">${K.map(k=>`<span style="background:#fff8;border-radius:6px;padding:1px 6px;font-size:12px;${W0[k]?'':'opacity:.45'}">${W0[k]?WSP[k][0]+' '+WSP[k][1]:'❔ ???'}</span>`).join('')}</div></div>`)}}
 ACH.push(['wild',6,'🔍','Observadora','Descubra 6 animais da natureza'],['wild',17,'🌍','Bióloga da fazenda','Descubra todos os 17 animais']);
+
+// ===== CAIXA DE CORREIO + ASPERSORES + ADUBO =====
+BI.sprk=['⛲','Aspersor (rega 3×3 toda manhã)'];BI.adubo=['🌿','Adubo (planta cresce 1 fase)'];
+{const _stk=stk;stk=function(id){return id=='sprk'||id=='adubo'||_stk(id)}}
+CRT.push({k:'faz',e:'🌾',n:'Fazenda',r:()=>[{o:'sprk',i:[['i:2:2',2],['i:2:1',1]],d:'Rega sozinho os 8 quadradinhos em volta, toda manhã'},{o:'adubo',q:3,i:[['harv',1],['egg',1]],d:'Use numa planta: ela cresce na hora!'}]});
+function giveAny(k,q){if(k=='money')S.money+=q;else if(k=='seeds'||k=='cs'||CRC[k])S[k]=(S[k]||0)+q;else giveN(k,q)}
+function giftTxt(k,q){return(k=='money'?'💰 ':k=='seeds'?'🌰 ':k=='cs'?'🌱 ':'')+q+' × '+(k=='money'?'moedas':k=='seeds'?'sementes de melancia':k=='cs'?'sementes de cenoura':crNm(k))}
+// ---- caixa de correio ----
+const MB={x:2,y:4};{let ok0=0;for(const[x,y]of[[2,4],[9,4],[12,4],[6,4]])if(!solid[y][x]&&!pth[y][x]&&!crop[x+','+y]&&!DECO.some(d=>d.x==x&&(d.y==y||d.y==y+1))){MB.x=x;MB.y=y;ok0=1;break}solid[MB.y][MB.x]=1}
+function mailS(){if(!Array.isArray(S.mail))S.mail=[];return S.mail}
+const mUn=()=>mailS().some(m=>!m.r||(m.g&&!m.gt));
+OBJ.push({y:(MB.y+1)*T-2,f:()=>{const X=MB.x*T,Y=MB.y*T,tm=performance.now()/1000,R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(X+x,Y+y,w,h)};
+ g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(X+16,Y+29,9,3,0,0,7);g.fill();R(14,10,4,20,'#6b4328');R(15,10,1,20,'#8a5a3a');
+ R(5,-2,22,14,'#3b1f08');R(6,-1,20,12,'#2f6fb0');R(6,-1,20,3,'#4f8fd0');R(8,4,6,5,'#1d4a80');R(9,5,4,1,'#f4f0e6');
+ const up=mUn();R(26,up?-8:2,2,up?12:10,'#3b1f08');R(28,up?-8:2,6,4,up?'#e03030':'#8a2020');
+ if(up){const b=Math.sin(tm*4)*2;g.fillStyle='#ffe14a';g.strokeStyle='#3b1f08';g.lineWidth=1.5;g.beginPath();g.arc(X+16,Y-14+b,6,0,7);g.fill();g.stroke();g.fillStyle='#3b1f08';g.font='bold 9px sans-serif';g.textAlign='center';g.fillText('✉',X+16,Y-11+b);g.textAlign='left'}}});
+const POST=[['Paris, França 🗼','Comi um croissant quentinho na frente da Torre Eiffel! Aqui todo mundo fala "bonjour". Mandei umas sementes para a horta.',['seeds',6]],
+ ['Tóquio, Japão 🗾','As cerejeiras estão floridas, tudo cor-de-rosa! Provei um doce chamado mochi e lembrei de você.',['i:6:5',2]],
+ ['Cairo, Egito 🐫','Andei de camelo até as pirâmides! Ele espirrou em mim, acredita? Guarde estas moedas para a fazenda.',['money',50]],
+ ['Amazonas, Brasil 🌳','Vi botos cor-de-rosa no rio e uma arara gigante! A floresta é enorme. Mandei mangas fresquinhas.',['i:7:2',2]],
+ ['Antártida 🐧','Brrr! Aqui só tem gelo e pinguins. Um deles roubou meu cachecol! Tricote um novo para você com esta lã.',['i:17:5',2]],
+ ['Roma, Itália 🍕','A pizza daqui é a melhor do mundo! Comi três fatias (não conte para a Dona Rosa). Mandei duas para você.',['i:6:3',2]],
+ ['Índia 🐘','Um elefante me deu um banho com a tromba! Achei esta pedrinha brilhante no mercado.',['i:17:0',1]],
+ ['Austrália 🦘','Um canguru pulou do meu lado e quase levei um susto! Aqui é verão quando aí é inverno.',['money',80]],
+ ['Nova York, EUA 🗽','Prédios tão altos que encostam nas nuvens! Mas sinto falta do silêncio da fazenda.',['i:17:7',1]],
+ ['Rio de Janeiro 🏖️','Subi até o Cristo Redentor e vi a cidade inteira! Tomei água de coco e pensei na Praia do Sol.',['i:7:1',2]]];
+const NLET={ze:'Sobrou verdura boa na barraca, separei umas sementes para você. Plante com carinho!',rosa:'Fiz uma fornada a mais hoje. Não deixe a barriga roncar na fazenda!',tiao:'Achei este metal no fundo da ferraria. Vai ser útil na sua bancada!',
+ lulu:'Estou criando uma roupa nova inspirada em você! Toma um pouquinho de material.',pedro:'Oi!!! Eu escrevi esta carta sozinho!!! Te mandei uma coisa legal!!!',cida:'Minha filha, lembre de descansar e comer bem. A Lia ficaria feliz de ver você assim.',beto:'Relatório da guarda: tudo tranquilo na vila! Obrigado por ajudar a todos.'};
+const NGIFT={ze:['seeds',4],rosa:['i:5:4',1],tiao:['i:2:1',1],lulu:['i:17:5',1],pedro:['i:5:3',3],cida:['i:6:0',1],beto:['i:7:5',1]};
+function mailAdd(f,t,b,gf){const M=mailS();M.unshift({f,t,b,g:gf?{k:gf[0],q:gf[1]}:null,r:0,gt:0,day:S.day});M.length=Math.min(M.length,20)}
+function mailDaily(){const d=S.day;if(d%3==0){const p=POST[(d/3-1)%POST.length];mailAdd('v','Cartão-postal: '+p[0],p[1]+'\n\nCom amor e saudade,\nVovó Lia 💌',p[2])}
+ for(const k in BDAY)if(BDAY[k]==doy()+1){const n=NPCS.find(x=>x.id==k);mailAdd('beto','📰 Jornal da Vila: aniversário amanhã!','Amanhã é aniversário de '+n.e+' '+n.n+'! Dizem que gosta de '+(FRV[k]?FRV[k].t:'surpresas')+'. Que tal levar um presente?\n\n— Guarda Beto',null)}
+ for(const id in NLET){if(frH(id)>=4&&Math.random()<.12){const n=NPCS.find(x=>x.id==id);mailAdd(id,'Carta de '+n.n,NLET[id]+'\n\n— '+n.n,NGIFT[id])}}
+ if((d-1)%7==0){const s=SEA[seaI()];mailAdd('beto','🎉 Prefeitura: começou o '+s.n+'!','A Vila Girassol deseja um '+s.n+' maravilhoso a todos! '+s.e+'\nPasse na praça para ver a vila enfeitada.\n\n— Prefeitura',null)}}
+{const _nd=nextDay;nextDay=function(){const n0=mailS().filter(m=>!m.r).length;_nd();try{mailDaily();sprWater()}catch(e){}if(mailS().filter(m=>!m.r).length>n0)setTimeout(()=>toast('📬 Chegou carta na caixa de correio!'),2600)}}
+if(!S.mail){mailAdd('v','Bem-vinda à fazenda!','Querida Duda,\n\nSe você está lendo isto, já chegou na fazenda! Cuide bem das plantas e dos bichinhos. Vou mandar cartões de cada lugar que eu visitar.\n\nDeixei um presentinho para começar.\n\nCom amor,\nVovó Lia 💌',['money',30])}
+let MSEL=0;
+function openMail(){S.paused=true;try{jr()}catch(e){}$('mailp').style.display='flex';sfx('door');MSEL=0;mailRender()}
+function mailRender(){const M=mailS();if(!M.length){$('mailx').innerHTML='<div class="mlz">A caixa está vazia. Volte amanhã! 📭</div>';return}MSEL=Math.min(MSEL,M.length-1);const m=M[MSEL];m.r=1;
+ const who=w=>w=='v'?['👵','Vovó Lia']:(NPCS.find(n=>n.id==w)?[NPCS.find(n=>n.id==w).e,NPCS.find(n=>n.id==w).n]:['✉️','']);
+ const esc=t=>gtx(String(t)).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+ $('mailx').innerHTML=`<div class="mll">${M.map((x,i)=>`<button class="${i==MSEL?'on':''} ${x.r?'':'nw'}" onpointerdown="MSEL=${i};sfx('ui');mailRender()"><span>${who(x.f)[0]}</span><b>${esc(x.t)}</b><small>Dia ${x.day}${x.g&&!x.gt?' · 🎁':''}</small></button>`).join('')}</div>
+ <div class="mlr"><div class="mlp"><h4>${who(m.f)[0]} ${esc(m.t)}</h4><p>${esc(m.b).replace(/\n/g,'<br>')}</p>${m.g?`<div class="mlg">${m.gt?'✔ Presente guardado: '+esc(giftTxt(m.g.k,m.g.q)):`<button onpointerdown="mailGift()">🎁 Pegar presente: ${esc(giftTxt(m.g.k,m.g.q))}</button>`}</div>`:''}</div></div>`;try{saveGame()}catch(e){}}
+function mailGift(){const m=mailS()[MSEL];if(!m||!m.g||m.gt)return;if(!/^(money|seeds|cs|wood|harv|car|egg|shell|i:\d{1,2}:\d)$/.test(m.g.k))return;giveAny(m.g.k,Math.min(200,m.g.q|0));m.gt=1;sfx('coin');toast('🎁 '+giftTxt(m.g.k,m.g.q)+'!');saveHot();hud();mailRender()}
+{const _cp=closeP;closeP=function(){const e=$('mailp');if(e)e.style.display='none';return _cp.apply(this,arguments)}}
+// ---- aspersores ----
+const SPRK=[];
+function sprObj(x,y){const o={tx:x,ty:y,y:(y+1)*T-4,f:()=>{const X=x*T,Y=y*T,tm=performance.now()/1000,R=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(X+a,Y+b,w,h)};
+  g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(X+16,Y+26,8,3,0,0,7);g.fill();R(11,18,10,8,'#6c7486');R(12,18,8,2,'#a9b2c1');R(14,8,4,11,'#8d96a6');R(15,8,1,11,'#c3cad5');R(10,5,12,4,'#2f6fb0');R(11,5,10,1,'#6fb0f0');R(15,3,2,2,'#2f6fb0');
+  const on=S.scene=='farm'&&(S.t<12||Math.sin(tm*.5+x)>.96);if(on){for(let i=0;i<10;i++){const a=tm*3+i*.63,r=10+((tm*40+i*7)%34);g.fillStyle=`rgba(140,200,255,${.8-r/50})`;g.fillRect(X+16+Math.cos(a)*r|0,Y+8+Math.sin(a)*r*.5-Math.sin(r/34*Math.PI)*8|0,2,2)}}}};return o}
+function sprAdd(x,y){if(SPRK.some(s=>s.tx==x&&s.ty==y))return;const o=sprObj(x,y);SPRK.push(o);OBJ.push(o);solid[y][x]=1}
+function sprAt(x,y){return SPRK.find(s=>s.tx==x&&s.ty==y)}
+function sprWater(){let n=0;for(const s of SPRK)for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=s.tx+dx,y=s.ty+dy;if(x<0||y<0||x>=W||y>=H)continue;if(soil[y][x]>0){soil[y][x]=2;const c=crop[x+','+y];if(c)c.w=true;n++}}return n}
+function sprSave(){S.sprl=SPRK.map(s=>[s.tx,s.ty])}
+function placeSpr(x,y){if(x<1||y<2||x>=W-1||y>=H-1||solid[y][x]||crop[x+','+y]||pth[y][x]||(x==MB.x&&y==MB.y))return toast('⛲ Coloque o aspersor num lugar livre (grama ou terra sem planta).');
+ if(haveN('sprk')<1)return;takeN('sprk',1);sprAdd(x,y);sprSave();sfx('plant');burst(x*T+16,y*T+10,['#8cc8ff','#fff'],10,30);const w=sprWater();toast('⛲ Aspersor instalado! Rega 3×3 toda manhã'+(w?' (já regou '+w+' quadradinhos)':''));saveHot();hud();try{saveGame()}catch(e){}}
+function pickSpr(s){const i=SPRK.indexOf(s);SPRK.splice(i,1);const j=OBJ.indexOf(s);if(j>=0)OBJ.splice(j,1);solid[s.ty][s.tx]=0;giveN('sprk',1);sprSave();sfx('pick');toast('⛲ Aspersor guardado na mochila');saveHot();hud();try{saveGame()}catch(e){}}
+function useAdubo(x,y){const k=x+','+y,c=crop[k];if(!c)return toast('🌿 Use o adubo em cima de uma plantinha!');const mx=c.t?1:2;if(c.s>=mx)return toast('Essa planta já está pronta para colher! 🧺');
+ takeN('adubo',1);c.s++;sfx('plant');burst(x*T+16,y*T+12,['#7fdc4a','#c8f05a','#fff6a0'],14,35);toast('🌿 A plantinha cresceu!');saveHot();hud();try{saveGame()}catch(e){}}
+{const _act=act;act=function(){if(!S.paused&&!S.deco&&S.scene=='farm'){const[fx,fy]=plainFront(),id=cur();
+  if(fx==MB.x&&fy==MB.y)return openMail();if(id==='sprk')return placeSpr(fx,fy);if(id==='adubo')return useAdubo(fx,fy);const sp=sprAt(fx,fy);if(sp)return pickSpr(sp)}return _act()}}
+if(Array.isArray(S.sprl))for(const p of S.sprl)if(Array.isArray(p)){const x=p[0]|0,y=p[1]|0;if(x>0&&y>1&&x<W-1&&y<H-1&&!solid[y][x])sprAdd(x,y)}
+ACH.push(['plant',300,'🌳','Agricultora lendária','Plante 300 sementes']);
 </script></body></html>
